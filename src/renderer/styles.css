@@ -1,0 +1,231 @@
+:root {
+  --bg: #0f172a;
+  --bg2: #1e293b;
+  --bg3: #273449;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --green: #22c55e;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --cyan: #06b6d4;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: local('Vazirmatn'), local('Tahoma');
+}
+
+body {
+  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; }
+
+/* اعداد فارسی برای نمایش بهتر */
+.fa-num { font-variant-numeric: tabular-nums; }
+
+/* ====== ورود ====== */
+.login-wrap {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 30% 20%, #1e293b, #0f172a);
+}
+.login-card {
+  width: 380px; background: var(--card); border: 1px solid var(--border);
+  border-radius: 18px; padding: 36px 32px; box-shadow: var(--shadow);
+}
+.login-card h1 { font-size: 22px; text-align: center; margin-bottom: 6px; }
+.login-card .sub { text-align: center; color: var(--muted); margin-bottom: 26px; font-size: 13px; }
+.login-logo { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--primary), var(--cyan));
+  display: flex; align-items: center; justify-content: center; font-size: 32px; }
+
+/* ====== چیدمان اصلی ====== */
+.layout { display: grid; grid-template-columns: 250px 1fr; height: 100vh; }
+.sidebar {
+  background: var(--bg2); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; padding: 18px 14px; overflow-y: auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 18px; }
+.brand .logo { width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--cyan));
+  display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.brand .name { font-weight: 700; font-size: 15px; }
+.brand .name small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+
+.nav { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.nav button {
+  display: flex; align-items: center; gap: 11px; padding: 11px 13px;
+  background: transparent; border: none; color: var(--muted);
+  border-radius: 10px; font-size: 14px; text-align: right; transition: .15s;
+}
+.nav button .ic { font-size: 18px; width: 22px; text-align: center; }
+.nav button:hover { background: var(--bg3); color: var(--text); }
+.nav button.active { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(99,102,241,.4); }
+
+.sidebar-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
+.user-chip { display: flex; align-items: center; gap: 10px; padding: 8px; color: var(--muted); font-size: 13px; }
+.user-chip .av { width: 34px; height: 34px; border-radius: 50%; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center; }
+
+.main { overflow-y: auto; padding: 0; background: var(--bg); }
+.topbar {
+  position: sticky; top: 0; z-index: 10; background: rgba(15,23,42,.85);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+  padding: 16px 26px; display: flex; align-items: center; justify-content: space-between;
+}
+.topbar h2 { font-size: 19px; }
+.topbar .date { color: var(--muted); font-size: 13px; }
+.content { padding: 22px 26px; }
+
+/* ====== کارت‌ها و آمار ====== */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.stat {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
+}
+.stat .ic { position: absolute; left: 14px; top: 14px; font-size: 26px; opacity: .25; }
+.stat .label { color: var(--muted); font-size: 13px; }
+.stat .value { font-size: 26px; font-weight: 700; }
+.stat .value small { font-size: 13px; color: var(--muted); font-weight: 400; }
+.stat.green .value { color: var(--green); }
+.stat.red .value { color: var(--red); }
+.stat.amber .value { color: var(--amber); }
+.stat.cyan .value { color: var(--cyan); }
+
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; margin-top: 18px; }
+.panel h3 { font-size: 16px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 1200px){ .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* ====== جدول ====== */
+.table-wrap { overflow-x: auto; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 12px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 12.5px; background: var(--bg2); position: sticky; top: 0; }
+tbody tr:hover { background: var(--bg3); }
+td.actions { display: flex; gap: 6px; }
+
+/* ====== دکمه‌ها ====== */
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px;
+  border: 1px solid var(--border); background: var(--bg3); color: var(--text);
+  border-radius: 9px; font-size: 13.5px; transition: .15s; }
+.btn:hover { filter: brightness(1.12); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn.green { background: var(--green); border-color: var(--green); color: #04210f; }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.sm { padding: 6px 10px; font-size: 12.5px; }
+.btn.icon { padding: 6px 9px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.toolbar .spacer { flex: 1; }
+
+/* ====== فرم ====== */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input, .field select, .field textarea {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  border-radius: 9px; padding: 10px 12px; font-size: 14px; outline: none; transition: .15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); }
+.field textarea { resize: vertical; min-height: 70px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.hint { font-size: 12px; color: var(--muted); }
+
+/* ====== بَج ====== */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
+.badge.active { background: rgba(34,197,94,.15); color: var(--green); }
+.badge.expired { background: rgba(239,68,68,.15); color: var(--red); }
+.badge.inactive { background: rgba(148,163,184,.15); color: var(--muted); }
+.badge.frozen { background: rgba(6,182,212,.15); color: var(--cyan); }
+.badge.queued { background: rgba(245,158,11,.15); color: var(--amber); }
+.badge.sent { background: rgba(34,197,94,.15); color: var(--green); }
+
+/* ====== مودال ====== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(2,6,23,.7); display: flex;
+  align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); }
+.modal.lg { max-width: 920px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--card); }
+.modal-head h3 { font-size: 17px; }
+.modal-head .x { background: var(--bg3); border: none; color: var(--text); width: 32px; height: 32px;
+  border-radius: 8px; font-size: 18px; }
+.modal-body { padding: 22px; }
+.modal-foot { padding: 16px 22px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-start; }
+
+/* ====== توست ====== */
+#toasts { position: fixed; bottom: 24px; left: 24px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
+.toast { padding: 13px 18px; border-radius: 11px; color: #fff; box-shadow: var(--shadow);
+  min-width: 260px; font-size: 14px; animation: slideup .25s ease; }
+.toast.success { background: var(--green); color: #04210f; }
+.toast.error { background: var(--red); }
+.toast.info { background: var(--primary); }
+@keyframes slideup { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ====== اسکن بارکد ====== */
+.scan-hero { background: linear-gradient(135deg, #1e293b, #273449); border: 1px solid var(--border);
+  border-radius: 18px; padding: 26px; text-align: center; }
+.scan-input { font-size: 22px; text-align: center; letter-spacing: 2px; padding: 16px;
+  width: 100%; max-width: 460px; margin: 14px auto; display: block; }
+.scan-result { margin-top: 18px; border-radius: 14px; padding: 20px; display: none; }
+.scan-result.show { display: block; animation: slideup .2s; }
+.scan-result.checkin { background: rgba(34,197,94,.12); border: 1px solid var(--green); }
+.scan-result.checkout { background: rgba(6,182,212,.12); border: 1px solid var(--cyan); }
+.scan-result.fail { background: rgba(239,68,68,.12); border: 1px solid var(--red); }
+.scan-member { display: flex; align-items: center; gap: 16px; justify-content: center; }
+.scan-photo { width: 70px; height: 70px; border-radius: 14px; object-fit: cover; background: var(--bg3);
+  display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.scan-warn { margin-top: 10px; color: var(--amber); font-size: 13px; }
+
+/* ====== کارت عضویت چاپی ====== */
+.member-card { width: 340px; background: linear-gradient(135deg, #6366f1, #06b6d4); color: #fff;
+  border-radius: 16px; padding: 18px; position: relative; overflow: hidden; }
+.member-card .mc-head { display: flex; justify-content: space-between; align-items: center; }
+.member-card .mc-name { font-size: 18px; font-weight: 700; margin-top: 8px; }
+.member-card .mc-photo { width: 64px; height: 64px; border-radius: 12px; background: rgba(255,255,255,.2);
+  object-fit: cover; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.member-card .mc-barcode { background: #fff; border-radius: 10px; padding: 8px; margin-top: 14px; text-align: center; }
+
+/* ====== متفرقه ====== */
+.empty { text-align: center; color: var(--muted); padding: 50px 20px; }
+.empty .ic { font-size: 44px; opacity: .4; display: block; margin-bottom: 10px; }
+.spinner { width: 30px; height: 30px; border: 3px solid var(--border); border-top-color: var(--primary);
+  border-radius: 50%; animation: spin 1s linear infinite; margin: 40px auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
+.tabs button { background: transparent; border: none; color: var(--muted); padding: 11px 16px;
+  border-bottom: 2px solid transparent; font-size: 14px; }
+.tabs button.active { color: var(--text); border-bottom-color: var(--primary); }
+.row-flex { display: flex; gap: 10px; align-items: center; }
+.text-green { color: var(--green); } .text-red { color: var(--red); } .text-muted { color: var(--muted); }
+.mini-chart { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: 10px; }
+.mini-chart .bar { flex: 1; background: linear-gradient(to top, var(--primary), var(--cyan));
+  border-radius: 6px 6px 0 0; min-height: 4px; position: relative; transition: .3s; }
+.mini-chart .bar span { position: absolute; top: -18px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+.mini-chart .bar small { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #fff; }
+}
