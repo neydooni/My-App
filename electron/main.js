@@ -68,6 +68,49 @@ function createWindow() {
           // اسکن حضور با همان بارکد
           const scan = await callApi('attendance:scan', m.code);
           log.push('scan:' + (scan.ok && scan.action === 'checkin' ? 'ok' : 'fail'));
+
+          // ===== تست تعاملی جریان‌های واقعی رابط کاربری =====
+          const wait = (ms) => new Promise(r => setTimeout(r, ms));
+          // ۱) ثبت عضو از طریق فرم واقعی
+          await Router.go('members'); await wait(300);
+          document.querySelector('#add-member').click();
+          await wait(500); // انتظار برای دریافت بارکد بعدی و رندر فرم
+          const form = document.querySelector('.modal-overlay form');
+          form.elements['first_name'].value = 'فرم';
+          form.elements['last_name'].value = 'تستی';
+          form.elements['phone'].value = '09121234567';
+          const formBarcodeOk = document.querySelector('#form-barcode rect') ? 'ok' : 'fail';
+          log.push('form-barcode:' + formBarcodeOk);
+          document.querySelector('.modal-overlay .modal-foot .btn.primary').click();
+          await wait(700); // ثبت + باز شدن مودال کارت عضویت
+          const cardModal = [...document.querySelectorAll('.modal-head h3')].some(h => h.textContent.includes('کارت عضویت'));
+          const cardBarcodeOk = document.querySelector('#card-barcode rect') ? 'ok' : 'fail';
+          log.push('form-submit:' + (cardModal ? 'ok' : 'fail') + ' card-barcode:' + cardBarcodeOk);
+          document.querySelectorAll('.modal-overlay .x').forEach(x => x.click());
+          await wait(300);
+          const found = (await callApi('members:list', { search: 'تستی' })).length === 1;
+          log.push('form-member-saved:' + (found ? 'ok' : 'fail'));
+
+          // ۲) صدور اشتراک از طریق فرم واقعی
+          const target = (await callApi('members:list', { search: 'تستی' }))[0];
+          Pages.finance.openSubForm(target, () => {});
+          await wait(500);
+          const subForm = document.querySelector('.modal-overlay form');
+          subForm.elements['price'].value = '500000';
+          subForm.elements['payment_amount'].value = '500000';
+          document.querySelector('.modal-overlay .modal-foot .btn.primary').click();
+          await wait(600);
+          const subs = await callApi('subs:list', { memberId: target.id });
+          log.push('sub-issued:' + (subs.length === 1 && subs[0].status === 'active' ? 'ok' : 'fail'));
+
+          // ۳) اسکن از خود رابط حضور و غیاب (شبیه‌سازی بارکدخوان USB)
+          await Router.go('attendance'); await wait(300);
+          const si = document.querySelector('#scan-input');
+          si.value = target.code;
+          si.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+          await wait(600);
+          const resShown = document.querySelector('#scan-result.show.checkin');
+          log.push('ui-scan:' + (resShown ? 'ok' : 'fail'));
         } catch (e) { log.push('EXC:' + e.message); }
         return log.join(' | ');
       })()`;
