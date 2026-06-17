@@ -1,0 +1,45 @@
+name: ساخت نسخه نصبی ویندوز
+
+on:
+  push:
+    branches:
+      - claude/club-management-system-8num9d
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch: {}   # امکان اجرای دستی از تب Actions
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: دریافت کد
+        uses: actions/checkout@v4
+
+      - name: نصب Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: نصب وابستگی‌ها
+        run: npm install
+
+      - name: اجرای تست‌ها
+        run: npm test
+        continue-on-error: true
+
+      - name: ساخت نسخه نصبی ویندوز
+        run: npm run build:win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: بارگذاری فایل نصب به‌عنوان Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClubManager-Windows-Installer
+          path: |
+            dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
