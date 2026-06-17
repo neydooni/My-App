@@ -1,0 +1,50 @@
+{
+  "name": "club-manager",
+  "version": "1.0.0",
+  "description": "سیستم جامع مدیریت باشگاه ورزشی - نسخه دسکتاپ آفلاین",
+  "main": "electron/main.js",
+  "author": "Club Manager",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node tests/run.js",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64",
+    "postinstall": "electron-builder install-app-deps || true"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "jalaali-js": "^1.2.8",
+    "jsbarcode": "^3.11.6"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.clubmanager.app",
+    "productName": "ClubManager",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "ClubManager-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "مدیریت باشگاه"
+    }
+  }
+}
